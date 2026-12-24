@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>수시 추합 일정표</title>
+<meta name="description" content="대학별 수시 추가합격 발표 일정을 한눈에 보는 표">
+<meta property="og:title" content="2027 수시 추합 일정표">
+<meta property="og:description" content="대학별 추가합격 발표 일정을 검색하고 즐겨찾기로 모아 보세요. 꼭 대학 홈페이지를 확인하세요!">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Jua&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d3315;--sub:#566650;--line:#dbe8cf;--leaf:#8fcf3c;--deep:#3b7a12;--done:#c3ea85;--soon:#ffe680;--pale:#f3fae8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+.in{max-width:1400px;margin:auto;padding-inline:max(16px,3vw)}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--deep);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:relative;overflow:hidden;border-bottom:4px solid var(--leaf)}
+header .in{position:relative;display:flex;flex-wrap:wrap;gap:2px 20px;align-items:flex-end;justify-content:space-between;padding-block:14px 12px}
+h1{font:400 clamp(28px,4vw,38px)/1.1 Jua,"IBM Plex Sans KR",sans-serif;margin:0;color:var(--deep)}
+header p{margin:4px 0 0;font-size:15px}
+.must{font-weight:700;background:linear-gradient(transparent 55%,#d9f3ad 55%)}
+header .by{margin-left:auto;text-align:right;font-weight:500}
+.far{position:absolute;right:-14px;top:-26px;width:170px;height:180px;opacity:.28;transform:rotate(24deg)}
+@media(max-width:700px){.far{display:none}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="lf"><g transform="translate(8.5 -1) scale(.83 1)"><path d="M50 50C40 40 24 34 24 19 24 8 32 3 39 4 45 5 49 9 50 17 51 9 55 5 61 4 68 3 76 8 76 19 76 34 60 40 50 50Z" fill="#8fcf3c"/><path d="M50 50C60 40 76 34 76 19 76 8 68 3 61 4 55 5 51 9 50 17Z" fill="#79bb2a"/><path d="M50 46V20" stroke="#d8f2ac" stroke-width="2" stroke-linecap="round"/></g></g>
+<g id="clover"><path d="M51 50C54 72 62 88 76 100" fill="none" stroke="#5c9a1c" stroke-width="5" stroke-linecap="round"/><use href="#lf"/><use href="#lf" transform="rotate(90 50 50)"/><use href="#lf" transform="rotate(180 50 50)"/><use href="#lf" transform="rotate(270 50 50)"/></g></defs></svg>
+<header>
+<svg class="far" viewBox="0 0 100 106" aria-hidden="true"><use href="#clover"/></svg>
+<div class="in"><div><h1>2027 수시 추합 일정표</h1>
+<p><span class="must">일정은 바뀔 수 있으니 꼭 대학 홈페이지를 확인하세요!</span></p></div>
+<p class="by">제작 백운고등학교 박예진</p></div></header>
+<style>
+.how{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:10px 0 0;font-size:14px}
+.k{display:inline-block;padding:0 7px;border-radius:5px;border:1px solid var(--line)}.k.done{background:var(--done);border-color:var(--done)}.k.soon{background:var(--soon);border-color:var(--soon)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px 8px;align-items:center}
+.tabs,.days{display:flex;gap:6px}.tabs{flex-wrap:wrap}.days{overflow-x:auto;padding:3px}
+.bar button,.sort button{flex:none;height:44px;padding:0 13px;border:1px solid var(--line);border-radius:22px;background:#fff;cursor:pointer;white-space:nowrap}
+.bar button:hover{background:var(--pale)}
+.bar button[aria-pressed=true],.sort button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
+.days button{padding:0 11px;font-size:14px}.days button[aria-pressed=true]{background:var(--done);border-color:var(--leaf);color:var(--ink)}
+#q{flex:1 1 230px;height:46px;padding:0 16px;font-size:16px;border:2px solid var(--leaf);border-radius:23px;background:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 8px;font-size:14px;color:var(--sub)}
+.sort{display:flex;gap:6px}.sort[hidden],.sort button[hidden]{display:none}.sort button{color:var(--ink)}
+.scroll{overflow:auto;max-height:calc(100dvh - 70px);min-height:300px;border-block:2px solid var(--leaf)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;background:#fff}
+thead th{position:sticky;top:0;background:#e6f5cd;z-index:2;white-space:nowrap;font-weight:700}
+.name{position:sticky;left:0;z-index:1;width:216px;min-width:216px;font-weight:400}
+thead .name{z-index:3}
+.nm{display:flex;gap:2px}
+.star{flex:none;width:44px;height:44px;margin:-4px 0 -4px -10px;border:0;background:none;cursor:pointer;padding:10px}
+.star svg{width:24px;height:24px;fill:#fff;stroke:#8a9a82;stroke-width:1.8;stroke-linejoin:round}
+.star[aria-pressed=true] svg{fill:#ffc928;stroke:#b98600}
+.go{font-weight:700;font-size:16px;display:block;color:var(--deep)}
+.nm small{font-size:13px;color:var(--sub);display:block}
+.ty{font-weight:700;color:var(--deep)}.ty.j{color:#8a5a00}
+tr.fav .name{background:#fffbe8}
+.r{white-space:nowrap;min-width:94px;transition:background .6s}.r a{text-decoration:none;display:block}.r a:hover{text-decoration:underline}
+.r b{display:block;font-weight:500}.r i{font-style:normal;font-size:13px;color:var(--sub)}
+.r.done{background:var(--done)}.r.soon{background:var(--soon)}.r.done i,.r.soon i{color:var(--ink)}
+.r.nx b{font-weight:700}
+.note{min-width:210px;color:var(--sub);font-size:13px}.tag{color:#b3261e;font-weight:700}
+.grp th{background:var(--pale);font-size:15px;font-weight:700;color:var(--deep);padding-block:7px}.grp span{position:sticky;left:10px}
+.none{padding:28px 12px;text-align:center}.none button{height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--deep);color:#fff;cursor:pointer}
+@media(max-width:600px){.name{width:156px;min-width:156px;padding-inline:8px 4px}.go{font-size:15px}.how{gap:2px 14px;font-size:13px}.tabs{width:100%;gap:5px}.tabs button{flex:1 1 auto;padding:0 10px;font-size:14px}.by{font-size:14px}}
+footer{background:var(--pale);margin-top:24px;padding-block:18px 40px;font-size:14px}footer p{margin:0 0 8px;max-width:95ch}
+</style>
+<main class="in">
+<ul class="how" aria-label="사용법">
+<li><b>사용법</b></li><li>대학 이름이나 일정을 누르면 홈페이지로 이동</li><li>☆을 누르면 ‘즐겨찾기’ 탭에 모임</li><li>담임 선생님은 ‘우리 반’에서 번호를 고르고 ☆ 누르기</li><li>예정보다 일찍 발표되면 ‘발표 떴어요’ 누르기</li>
+<li>칸 색: <span class="k">예정</span> <span class="k soon">1시간 안에 발표</span> <span class="k done">발표 시간 됨·발표 확인</span></li></ul>
+<div class="bar">
+<div class="tabs" id="tabs" role="group" aria-label="대학 구분"><button data-t="all">전체</button><button data-t="4">4년제</button><button data-t="2">전문대</button><button data-t="s">특수대</button><button data-t="c">사이버·방통</button><button data-t="fav" id="tf">★ 즐겨찾기</button><button data-t="cls" id="tc">우리 반</button></div>
+<input id="q" type="search" placeholder="대학 이름·초성 검색 (예: 고려, ㄱㄹㄷ)" aria-label="대학 검색" autocomplete="off">
+<div class="days" id="days" role="group" aria-label="발표일로 보기"></div>
+</div>
+<style>
+.cl{background:var(--pale);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:14px}.cl[hidden]{display:none}
+.cl summary{cursor:pointer;font-weight:700;color:var(--deep);min-height:28px}.cl p{margin:6px 0;max-width:90ch}
+#ct{display:block;width:100%;height:150px;padding:10px;font-size:16px;border:1px solid var(--leaf);border-radius:8px;background:#fff;resize:vertical}
+.cl button{height:44px;padding:0 16px;margin:8px 6px 0 0;border:1px solid var(--deep);border-radius:22px;background:#fff;cursor:pointer}.cl #cs{background:var(--deep);color:#fff;font-weight:700}
+#cm{font-weight:500;white-space:pre-line}#cm:empty{display:none}
+#cls{margin-bottom:10px}#cls[hidden]{display:none}
+#nums{display:flex;flex-wrap:wrap;gap:5px}
+#nums button{height:44px;min-width:52px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:15px;white-space:nowrap}
+#nums button.has{background:#fff3c4;border-color:#ecd98a}#nums button small{font-size:13px;color:var(--sub)}
+#nums button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}#nums button[aria-pressed=true] small{color:#fff}
+#guide{margin:8px 0;font-size:15px}#guide b{color:var(--deep)}
+.cnt{display:inline-flex;align-items:center;gap:6px;font-size:14px;margin-top:4px}#size{width:70px;height:44px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 8px}
+.mk{display:block;margin-top:4px;min-height:34px;padding:0 10px;border:1px solid var(--leaf);border-radius:17px;background:#fff;cursor:pointer;font-size:13px;white-space:nowrap}.mk:hover{background:var(--done)}
+.seen{display:block;font-size:13px;font-weight:700}.un{border:0;background:none;text-decoration:underline;cursor:pointer;font-size:13px;min-height:30px;padding:0 4px}
+.chip{display:inline-block;background:#fff;border-radius:6px;padding:2px 8px;margin:4px 6px 0 0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:15px;width:max-content;max-width:calc(100vw - 32px);z-index:9}#toast:empty{display:none}
+.st{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}.st span{background:#fff3c4;border-radius:4px;padding:0 5px;font-size:13px}
+</style>
+<section id="cls" hidden aria-label="우리 반">
+<div id="nums" role="group" aria-label="출석번호"></div>
+<p id="guide" aria-live="polite"></p>
+<details class="cl" id="cl"><summary>반 인원·한꺼번에 붙여넣기·다른 기기로 옮기기</summary>
+<label class="cnt">우리 반 인원 <input id="size" type="number" min="1" max="60" inputmode="numeric"> 명</label>
+<p>한 줄에 학생 한 명씩 <b>번호: 대학, 대학</b> 형식으로 적거나, 엑셀에서 번호와 대학 칸을 복사해 그대로 붙여넣으세요. 이름 대신 번호를 쓰는 것이 안전합니다.</p>
+<textarea id="ct" aria-label="학생별 지원 대학" placeholder="1번: 고려대, 중앙대, 명지전문대&#10;2번: 부산대, 경북대, 동양미래대" spellcheck="false"></textarea>
+<button id="cs">위 내용으로 저장</button><button id="cx">모두 지우기</button>
+<p id="cm" role="status"></p>
+<p>입력한 내용은 이 브라우저에만 저장되고, 링크를 공유해도 다른 사람에게 보이지 않습니다. 다른 기기에서는 위 내용을 복사해 붙여넣으면 됩니다.</p></details></section>
+<div class="meta"><span id="info" aria-live="polite"></span><div class="sort" id="sort" role="group" aria-label="정렬" hidden><button data-s="time">발표 빠른 순</button><button data-s="name">가나다순</button><button data-s="stu">번호별</button></div></div>
+<div class="scroll" id="box" tabindex="0" aria-label="대학별 추가합격 발표 일정"><table><thead><tr><th class="name">대학</th><th>1차</th><th>2차</th><th>3차</th><th>4차</th><th>5차</th><th>6차</th><th>7차</th><th>8차</th><th>비고</th></tr></thead><tbody id="tb"></tbody></table></div>
+</main>
+<div id="toast" role="status"></div>
+<footer><div class="in">
+<p><b>충원 마감</b> 4년제는 12/29(화) 18시까지 통보, 12/30(수) 22시까지 등록. 전문대는 12/31(목) 21시까지 발표·등록.</p>
+<p><b>12/23 변경</b> 23일 저녁에 1차를 발표하려던 4년제 대학들이 대교협 요청으로 24일로 미뤘습니다. ‘변경 반영’은 바뀐 시각을 넣은 대학, ‘확인 필요’는 바뀐 시각을 찾지 못한 대학입니다.</p>
+<p>칸 색은 예정 시각이 되거나 ‘발표 떴어요’를 누르면 바뀝니다. 누가 누르든 30초 안에 모두의 화면에 표시되고, 잘못된 표시는 누구나 취소할 수 있습니다. 실제 발표 여부는 대학 홈페이지에서 확인하세요. ‘전화’는 개별 통보하거나 전화를 함께 쓰는 차수입니다. 즐겨찾기와 우리 반 입력 내용은 지금 쓰는 브라우저에만 저장됩니다.</p>
+</div></footer>
+<script>
+{
+// 이름 | 검색어 | 주소(h: = 대학 홈) | 차수(; 구분, "일 시각 T"=전화, ?=미확인) | 비고 | 표시
+const FOUR=`
+가천대|gachon|https://admission.gachon.ac.kr/|24 09:00;27 16:00 T;28 22:00 T;29 13:00 T|1차가 23일 22시에서 변경|c
+가톨릭대|가대 성심|https://ipsi.catholic.ac.kr/|24 20:00;27 20:00;28 13:00;28 18:00 이후 T;29 11:00 이후 T;29 15:00~18:00 T|
+가톨릭관동대|관동대|h:https://www.cku.ac.kr/||25일 발표 있음(의대 보도 기준)
+강남대||h:https://www.kangnam.ac.kr/|24;?;?;? T|4차부터 개별 통보
+강원대|강릉원주대|https://admission.kangwon.ac.kr/|24 10:00;26 10:00;27 10:00;28 10:00~17:00 T;29 10:00~18:00 T|
+건국대(서울)|건대|https://admission.konkuk.ac.kr/|24 10:00;28 11:00~18:00 T;29 11:00~18:00 T|
+건국대(글로컬)|건대 충주|h:https://www.kku.ac.kr/|24 09:00|1차가 23일 밤에서 변경. 이후 차수는 공지 확인|c
+건양대||h:https://www.konyang.ac.kr/||24~29일 차수 구분 없이 전화 충원(의대 보도 기준)
+경기대||https://enter.kyonggi.ac.kr/|?;24 18:00 이후;26 13:00 이후 T;29 18:00까지 T|1차는 원래 23일 19시. 변경 여부 확인 필요|w
+경남대||h:https://www.kyungnam.ac.kr/|24 10:00|이후 차수는 추후 공지
+경북대||https://ipsi1.knu.ac.kr/|24 15:00;27 09:00;29 10:00~18:00 T|
+경상국립대|경상대|h:https://www.gnu.ac.kr/|24 10:00;28 10:00;29 10:00~18:00 T|
+경인교대|교대|h:https://www.ginue.ac.kr/||29일 14~18시는 전화
+경희대||https://iphak.khu.ac.kr/|24 23:00;25 23:00;28 T;29 18:00까지 T|3차부터 전화 후 홈페이지 게시
+계명대||https://www.gokmu.ac.kr/|24 12:00 이전;25 19:00;26 19:00;27 19:00;28 12:00~15:00 T;28 18:00~22:00 T;29 11:00~13:00 T;29 15:00~18:00 T|
+고려대(서울)|고대|https://oku.korea.ac.kr/|24 00:00;24 21:00;27 13:00;28 13:00;28 21:00;29 14:00 T|1차가 23일 21시에서 변경|c
+고려대(세종)|고대|h:https://sejong.korea.ac.kr/|24 10:00;25 10:00;28~29 10:00~18:00 T|3차부터 28~29일 전화
+고신대||h:https://www.kosin.ac.kr/|?|1차는 원래 23일 20시(의대 보도 기준). 변경 여부 확인 필요|w
+광운대||https://iphak.kw.ac.kr/|24 17:00;26 17:00;27 17:00;28 15:00;29 10:00;29 15:00~18:00|전화 병행 가능(발신 02-940-5640)
+국립경국대|안동대|h:https://www.gknu.ac.kr/|24 14:00|이후 차수는 공지 확인
+국립목포대|목포대 전남도립대|h:https://www.mokpo.ac.kr/||
+국립부경대|부경대|https://iphak.pknu.ac.kr/|24 10:00;28 09:00;29 09:00 T;29 18:00까지 T|
+국립창원대|창원대 거창대 남해대|h:https://www.changwon.ac.kr/|24 10:00;?;?;29 18:00까지 T|
+국립한국해양대|해양대|h:https://www.kmou.ac.kr/|24 10:00;?;?;29 18:00까지 T|
+국민대||https://admission.kookmin.ac.kr/|24 15:00;25 15:00;26 15:00;28 15:00 이후 T;29 13:00~18:00 T|
+나사렛대||h:https://www.kornu.ac.kr/||29일 18시까지 전화 통보
+남부대||h:https://www.nambu.ac.kr/||
+남서울대||h:https://www.nsu.ac.kr/||29일 14~18시는 개별 통보
+단국대(죽전·천안)|단대|https://ipsi.dankook.ac.kr/|24 14:00;27 14:00;28 14:00 T;29 14:00~18:00 T|
+대구가톨릭대|대가대|h:https://www.cu.ac.kr/|24 00:00 이후|25일 발표, 28~29일 네 차례 등 9차까지(의대 보도 기준)
+대구교대|교대|h:https://www.dnue.ac.kr/|24 10:00;?;?;28 18:00;29 18:00까지 T|
+대진대||h:https://www.daejin.ac.kr/||
+덕성여대||https://enter.duksung.ac.kr/|?;24 19:00;28 10:00 T;28 19:00 T;29 18:00까지 T|1차는 원래 23일 19시. 변경 여부 확인 필요|w
+동국대(서울)|동대|https://ipsi.dongguk.edu/|24 10:00 이후;26 10:00 이후;27 15:00 이후 T;28 15:00 이후 T;29 14:00 이후 T;29 16:00 이후 T;29 17:00~18:00 T|
+동국대(WISE)|동대 경주 와이즈|h:https://wise.dongguk.ac.kr/|24 10:00 이후|1차가 23일 21시 이후에서 변경. 이후 차수는 공지 확인|c
+동덕여대||https://ipsi.dongduk.ac.kr/|24 14:00;25 14:00;26 14:00;28~29 18:00까지 T|4차부터 28~29일 전화
+동아대||h:https://www.donga.ac.kr/|24 09:00|이후 차수는 공지 확인
+명지대||https://ipsi.mju.ac.kr/||최초합격 발표 때 차수별 일정 공지
+백석대||h:https://www.bu.ac.kr/|?|23일부터 발표 예정이었음. 변경 여부 확인 필요|w
+부산교대|교대|h:https://www.bnue.ac.kr/|24;28;29 18:00까지 T|
+부산대||https://go.pusan.ac.kr/|24 18:00;27 22:00;29 18:00까지 T|
+삼육대||https://ipsi.syu.ac.kr/|24 10:00;25 19:00;28 10:00 T;28 21:00 T;29 14:00 T;29 18:00까지 T|
+상명대(서울)||https://admission.smu.ac.kr/|24 09:00;25 09:00;25 18:00 이후 T;26 18:00 이후 T;28 18:00 이후 T;29 14:00~18:00 T|천안캠퍼스는 7차까지. 별도 공지 확인
+서강대||https://admission.sogang.ac.kr/enter/html/counsel/noticeView.asp?idx=30192|24 12:00;24 21:00;27 14:00;27 21:00;28 13:00;28~29 17:00 이후 T|12/23 변경 공지 기준. 6차부터 웹 또는 개별 통보|o
+서경대||h:https://www.skuniv.ac.kr/||
+서울과학기술대|과기대 서울과기대|https://admission.seoultech.ac.kr/|24 14:00;25 18:00;26 18:00 T;28 20:00 T;29 18:00 T|
+서울교대|교대|h:https://www.snue.ac.kr/||홈페이지와 개별 통보
+서울대||https://admission.snu.ac.kr/|24 14:00;28 14:00|2차로 종료. 전화 통보 없음
+서울시립대|시립대|https://admission.uos.ac.kr/|24 10:00;26 10:00;28 10:00;29 18:00까지 T|
+서울여대||https://admission.swu.ac.kr/|24 10:00;28 15:00 T;29 18:00까지 T|1·2차 시각은 ‘경’으로 안내
+선문대||h:https://www.sunmoon.ac.kr/||
+성결대||h:https://www.sungkyul.ac.kr/|?|23일부터 발표 예정이었음. 변경 여부 확인 필요|w
+성공회대||h:https://www.skhu.ac.kr/|24 10:00|이후 차수는 공지 확인
+성균관대|성대|https://admission.skku.edu/|24 12:00 이전;25 12:00 이전;27 12:00 이전;28 12:00 이전;28 18:00 이후 T;29 12:00 이후 T|5차부터 홈페이지 또는 전화
+성신여대||https://ipsi.sungshin.ac.kr/|24 10:00;25 10:00;26 10:00;28~29 18:00까지 T|이후 28~29일 전화
+세종대||https://ipsi.sejong.ac.kr/ipsi/early/notice.do?mode=view&articleNo=2824|24 10:00|1차 등록 26일 13시까지. 이후 일정은 연결된 페이지의 합격자 조회에서 확인|o
+수원대||https://ipsi.suwon.ac.kr/board/notice/read/6453|24 10:00;25 15:00;26 15:00;27 15:00;28~29 13:00 이후 T|5차는 29일 18시까지 실시간 전화 충원|o
+숙명여대|숙대|https://admission.sookmyung.ac.kr/|24 09:00;24 23:00;26 15:00;28~29 15:00~18:00 T|1차가 23일 23시에서 변경|c
+순천향대||h:https://www.sch.ac.kr/||
+숭실대||https://admission.ssu.ac.kr/|24 11:00;28 11:00;29 14:00~18:00 T|
+신한대||h:https://www.shinhan.ac.kr/|?|23일부터 발표 예정이었음. 변경 여부 확인 필요|w
+아주대||https://www.iajou.ac.kr/|24 10:00|이후 주말·공휴일 빼고 매일. 방법은 공지 확인
+안양대||h:https://www.anyang.ac.kr/||
+연세대(서울)|연대|https://admission.yonsei.ac.kr/seoul/|24 00:00;24 20:00 이전;26 16:00 이전;27 16:00 이전;28 16:00 이전;29 14:00 이전|1차가 23일 저녁에서 변경. 전화 없음|c
+연세대(미래)|연대 원주|https://admission.yonsei.ac.kr/mirae/|24 09:00;28 09:00;28 20:00;29 14:00|전화 없음
+영남대||https://ibsi.yu.ac.kr/|24 10:00;24 21:00;25 17:00;26 17:00;27 15:00;28 15:00 T;29 13:00~18:00 T|6차부터 홈페이지와 전화
+용인대||h:https://www.yongin.ac.kr/|?;?;? T;? T;? T|23일부터 발표 예정이었음. 변경 여부 확인 필요|w
+울산대||https://iphak.ulsan.ac.kr/|24 14:00 이후;27 14:00 이후;28 14:00 이후;29 14:00까지|전화 없음
+원광대|원광보건대|h:https://www.wku.ac.kr/|24 00:00|의대 보도 기준. 25일에도 발표
+을지대||h:https://www.eulji.ac.kr/|24 16:00;?;?;?;28 16:00;29 14:00 T|
+이화여대|이대|https://admission.ewha.ac.kr/admission/html/main/main.asp|24 11:00|이후 차수는 추후 공지
+인제대||h:https://www.inje.ac.kr/||25일 발표 있음(의대 보도 기준)
+인천대||https://admission.inu.ac.kr/|24 20:00까지;26 20:00까지;27 20:00까지;28 22:00까지 T;29 18:00까지 T|
+인하대||https://admission.inha.ac.kr/|24 14:00;27 14:00;28 14:00~19:00 T;29 14:00~18:00 T|
+전남대||https://admission.jnu.ac.kr/|24 09:00;26 09:00;28 09:00;29 09:00~18:00 T|
+전북대||https://enter.jbnu.ac.kr/|24 10:00;26 10:00;28 10:00;29 09:00~18:00 T|
+전주교대|교대|h:https://www.jnue.kr/|24 11:00|29일 18시까지 개별 통보
+제주대||https://ibsi.jejunu.ac.kr/|24 10:00;25 10:00;28 10:00;29 18:00까지 T|
+조선대||h:https://www.chosun.ac.kr/||
+중앙대||https://admission.cau.ac.kr/|24 09:00;25 09:00;26 T;27 T;28 T;29 18:00까지 T|3차 이후 시각은 공지 확인
+진주교대|교대|h:https://www.cue.ac.kr/||
+차의과학대|차의대 차의과대|h:https://www.cha.ac.kr/||
+청주대||h:https://www.cju.ac.kr/|?|1차는 원래 23일 22시. 변경 여부 확인 필요|w
+총신대||h:https://www.chongshin.ac.kr/||
+춘천교대|교대|h:https://www.cnue.ac.kr/|?;?;?;29 14:00~18:00 T|1차는 원래 23일 19시. 변경 여부 확인 필요|w
+충남대||https://ipsi.cnu.ac.kr/|24 10:00;26 10:00;27 10:00;28 10:00;29 18:00까지 T|
+충북대||https://ipsi.chungbuk.ac.kr/|24 10:00;26 10:00;27 10:00;28 10:00~18:00 T;29 09:00~12:00 T;29 15:00~18:00 T|
+포항공과대(POSTECH)|포스텍 포항공대 postech|https://adm-u.postech.ac.kr/|24 10:00;28 T;29 18:00까지 T|
+한경국립대||h:https://www.hknu.ac.kr/||
+한국공학대|산기대|h:https://www.tukorea.ac.kr/||29일 18시까지 전화 통보
+한국교원대|교원대|h:https://www.knue.ac.kr/|24 10:00;27 10:00;28 10:00;29 10:00~18:00 T|
+한국기술교육대|코리아텍 한기대|h:https://www.koreatech.ac.kr/|24 10:00;26 13:00;27 13:00 T;28 13:00 이후 T;29 09:00~18:00 T|
+한국외대|외대|https://adms.hufs.ac.kr/|24 09:00;24 19:00;25 19:00;26 19:00 T;28 19:00 T;29 T|6차 시각이 자료에 19시로 나오나 공통 마감은 18시. 공지 확인
+한국항공대|항공대|https://ibhak.kau.ac.kr/|24 20:00;25 14:00;28 20:00;29 14:00;29 18:00까지 T|
+한림대||h:https://www.hallym.ac.kr/|24 11:00;?;29 13:00~18:00 T|25일 발표 있음(의대 보도 기준)
+한밭대|국립한밭대|h:https://www.hanbat.ac.kr/|24 10:00;?;? T;? T;29 18:00까지 T|
+한성대||h:https://www.hansung.ac.kr/|24 10:00;25 16:00;26 16:00;27 16:00;28~29 13:00 이후 T|5차는 29일 18시까지 전화 통보
+한세대||h:https://www.hansei.ac.kr/||
+한신대||h:https://www.hs.ac.kr/|?|23일부터 발표 예정이었음. 변경 여부 확인 필요|w
+한양대(서울)||https://go.hanyang.ac.kr/|24 10:00;24 18:00;26 13:00;27 13:00;27 20:00;28~29 12:00~18:00 T|
+한양대(ERICA)|에리카 안산 erica|https://goerica.hanyang.ac.kr/|24 10:00;25 10:00;27~29 10:00~18:00 T|3차부터 27~29일 전화
+협성대||h:https://www.uhs.ac.kr/||
+호서대||h:https://www.hoseo.ac.kr/|24 09:00|29일 14시 이후는 개별 통보
+홍익대(서울·세종)|홍대|https://www.hongik.ac.kr/kr/admission/notice-admission.do|24 14:00;26 14:00;27 14:00;28 11:00 이후 T;29 11:00~18:00 T|
+공주교대||h:https://www.gjue.ac.kr/||
+광주교대||h:https://www.gnue.ac.kr/||
+청주교대||h:https://www.cje.ac.kr/||
+경성대||h:https://ks.ac.kr/||
+대구대||h:https://www.daegu.ac.kr/||
+대구한의대||h:https://www.dhu.ac.kr/||
+세명대||h:https://www.semyung.ac.kr/||
+우석대||h:https://www.woosuk.ac.kr/||
+호남대||h:https://www.honam.ac.kr/||
+세한대||h:https://www.sehan.ac.kr/||
+중원대||h:https://www.jwu.ac.kr/||
+김천대||h:https://www.gimcheon.ac.kr/||
+송원대||h:https://www.songwon.ac.kr/||
+국립한국교통대||h:https://www.ut.ac.kr/||
+가톨릭꽃동네대||h:https://www.kkot.ac.kr/||
+제주국제대||h:https://www.jeju.ac.kr/||
+국립공주대||h:https://www.kongju.ac.kr/||
+국립순천대||h:https://www.scnu.ac.kr/||
+국립군산대||h:https://www.kunsan.ac.kr/||
+국립금오공과대|금오공대|h:https://www.kumoh.ac.kr/||
+대전대||h:https://www.dju.ac.kr/||
+목원대||h:https://www.mokwon.ac.kr/||
+배재대||h:https://www.pcu.ac.kr/||
+한남대||h:https://www.hannam.ac.kr/||
+우송대||h:https://www.wsu.ac.kr/||
+상지대||h:https://www.sangji.ac.kr/||
+신라대||h:https://www.silla.ac.kr/||
+동의대||h:https://www.deu.ac.kr/||
+동명대||h:https://www.tu.ac.kr/||
+동서대||h:https://www.dongseo.ac.kr/||
+부산외대|부산외국어대|h:https://www.bufs.ac.kr/||
+영산대||h:https://www.ysu.ac.kr/||
+광주대||h:https://www.gwangju.ac.kr/||
+광주여대||h:https://www.kwu.ac.kr/||
+동신대||h:https://www.dsu.ac.kr/||
+전주대||h:https://www.jj.ac.kr/||
+서원대||h:https://www.seowon.ac.kr/||
+극동대||h:https://www.kdu.ac.kr/||
+유원대||h:https://www.u1.ac.kr/||
+경운대||h:https://www.ikw.ac.kr/||
+경일대||h:https://www.kiu.ac.kr/||
+평택대||h:https://www.ptu.ac.kr/||
+한라대||h:https://www.halla.ac.kr/||
+한국체육대|한체대|h:https://www.knsu.ac.kr/||
+한서대||h:https://www.hanseo.ac.kr/||
+중부대||h:https://www.joongbu.ac.kr/||
+위덕대||h:https://www.uu.ac.kr/||
+초당대||h:https://www.cdu.ac.kr/||
+창신대||h:https://www.cs.ac.kr/||
+가야대||h:https://www.kaya.ac.kr/||
+감리교신학대|감신대|h:https://www.mtu.ac.kr/||
+강서대|케이씨대|h:https://www.gangseo.ac.kr/||
+경동대||h:https://www.kduniv.ac.kr/||
+광신대||h:https://www.kwangshin.ac.kr/||
+광주가톨릭대||h:https://www.gjc.ac.kr/||
+국립목포해양대||h:https://www.mmu.ac.kr/||
+금강대||h:https://www.ggu.ac.kr/||
+대구예술대||s:||
+대신대||s:||
+대전가톨릭대||h:https://www.dcatholic.ac.kr/||
+대전신학대||h:https://www.daejeon.ac.kr/||
+동양대||h:https://www.dyu.ac.kr/||
+루터대||h:https://www.ltu.ac.kr/||
+부산가톨릭대||h:https://www.cup.ac.kr/||
+부산장신대||h:https://www.bpu.ac.kr/||
+서울기독대||h:https://www.scu.ac.kr/||
+서울신학대|서울신대|h:https://www.stu.ac.kr/||
+서울장신대||h:https://www.sjs.ac.kr/||
+서울한영대||h:https://www.hytu.ac.kr/||
+수원가톨릭대||h:https://www.suwoncatholic.ac.kr/||
+신경주대||s:||
+아신대||h:https://www.acts.ac.kr/||
+영남신학대||h:https://www.ytus.ac.kr/||
+영산선학대||h:https://www.youngsan.ac.kr/||
+예수대||h:https://www.jesus.ac.kr/||
+예원예술대||h:https://www.yewon.ac.kr/||
+인천가톨릭대||h:https://www.iccu.ac.kr/||
+장로회신학대|장신대|h:https://www.puts.ac.kr/||
+중앙승가대||h:https://www.sangha.ac.kr/||
+청운대||h:https://www.chungwoon.ac.kr/||
+추계예술대||h:https://www.chugye.ac.kr/||
+칼빈대||h:https://www.calvin.ac.kr/||
+한국성서대||h:https://www.bible.ac.kr/||
+한국침례신학대|침신대|h:https://www.kbtus.ac.kr/||
+한동대||h:https://www.handong.edu/||
+한일장신대||h:https://www.hanil.ac.kr/||
+호남신학대||h:https://www.htus.ac.kr/||
+호원대||h:https://www.howon.ac.kr/||
+화성의과학대||s:||
+`,TWO=`
+동양미래대|동양공전|h:https://www.dongyang.ac.kr/|24 09:00~21:00 T;25 09:00~18:00 T;26 09:00~18:00 T;28 09:00~21:00 T;29 09:00~21:00 T;30 09:00~21:00 T;31 09:00~12:00 T;31 14:00~18:00 T|모두 전화 통보. 8차는 결원이 있을 때만
+여주대||h:https://www.yit.ac.kr/||예비순위 순서대로 전화 통보
+마산대||h:https://www.masan.ac.kr/||
+대동대||h:https://www.daedong.ac.kr/||
+광주보건대||h:https://www.ghc.ac.kr/||
+서영대||h:https://www.seoyeong.ac.kr/||
+대전과학기술대||h:https://www.dst.ac.kr/||
+대원대||h:https://www.daewon.ac.kr/||
+동서울대||h:https://enter.du.ac.kr/||
+포항대||h:https://www.pohang.ac.kr/||
+경복대||h:https://www.kbu.ac.kr/||
+장안대||h:https://www.jangan.ac.kr/||
+제주한라대||h:https://www.chu.ac.kr/||
+제주관광대||h:https://www.jtu.ac.kr/||
+부천대||h:https://www.bc.ac.kr/||
+부산경상대||h:https://www.bsks.ac.kr/||
+전주비전대||h:https://www.jvision.ac.kr/||
+동의과학대||h:https://www.dit.ac.kr/||
+강동대||h:https://www.gangdong.ac.kr/||
+대림대||h:https://www.daelim.ac.kr/||
+인천재능대|재능대|h:https://www.jeiu.ac.kr/||
+대구보건대||h:https://www.dhc.ac.kr/||
+부산보건대||h:https://www.bhu.ac.kr/||
+대구과학대||h:https://www.tsu.ac.kr/||
+신안산대||h:https://www.sau.ac.kr/||
+동강대||h:https://www.dkc.ac.kr/||
+울산과학대||h:https://www.uc.ac.kr/||
+한림성심대||h:https://www.hsc.ac.kr/||
+경북전문대||h:https://www.kbc.ac.kr/||
+진주보건대||h:https://www.jhc.ac.kr/||
+경기과학기술대||h:https://www.gtec.ac.kr/||
+호산대||h:https://www.hosan.ac.kr/||
+부산여자대||h:https://www.bwc.ac.kr/||
+동남보건대||h:https://www.dongnam.ac.kr/||
+목포과학대||h:https://www.msu.ac.kr/||
+문경대||h:https://www.mkc.ac.kr/||
+거제대||h:https://www.koje.ac.kr/||
+전북과학대||h:https://www.jbsc.ac.kr/||
+국제대||h:https://www.kookje.ac.kr/||
+안산대||h:https://www.ansan.ac.kr/||
+신구대||h:https://www.shingu.ac.kr/||
+경북과학대||h:https://www.kbsu.ac.kr/||
+백석문화대||h:https://www.bscu.ac.kr/||
+춘해보건대||h:https://www.ch.ac.kr/||
+충청대||h:https://www.ok.ac.kr/||
+송곡대||h:https://www.songgok.ac.kr/||
+한양여자대||h:https://www.hywoman.ac.kr/||
+동원과학기술대||h:https://www.dist.ac.kr/||
+송호대||h:https://www.songho.ac.kr/||
+배화여자대||h:https://www.baewha.ac.kr/||
+인덕대||h:https://www.induk.ac.kr/||
+세경대||h:https://www.saekyung.ac.kr/||
+백석예술대||h:https://www.bau.ac.kr/||
+선린대||h:https://www.sunlin.ac.kr/||
+동아보건대||h:https://www.duh.ac.kr/||
+경민대||h:https://www.kyungmin.ac.kr/||
+영남이공대||h:https://www.ync.ac.kr/||
+부산과학기술대||h:https://www.bist.ac.kr/||
+혜전대||h:https://www.hj.ac.kr/||
+구미대||h:https://www.gumi.ac.kr/||
+조선이공대||h:https://www.cst.ac.kr/||
+조선간호대||h:https://www.cnc.ac.kr/||
+기독간호대||h:https://www.ccn.ac.kr/||
+오산대||h:https://www.osan.ac.kr/||
+수원과학대||h:https://www.ssc.ac.kr/||
+백제예술대||h:https://www.paekche.ac.kr/||
+안동과학대||h:https://www.asc.ac.kr/||
+경인여자대||h:https://www.kiwu.ac.kr/||
+경남정보대||h:https://www.kit.ac.kr/||
+수성대||h:https://www.sc.ac.kr/||
+대전보건대||h:https://www.hit.ac.kr/||
+두원공과대||h:https://www.doowon.ac.kr/||
+서울예술대|서울예대|h:https://www.seoularts.ac.kr/||
+유한대||h:https://www.yuhan.ac.kr/||
+연성대||h:https://www.yeonsung.ac.kr/||
+전남과학대||h:https://www.cntu.ac.kr/||
+동아방송예술대||h:https://www.dima.ac.kr/||
+동원대||h:https://www.tw.ac.kr/||
+숭의여자대||h:https://www.sewu.ac.kr/||
+서정대||h:https://www.seojeong.ac.kr/||
+인하공업전문대|인하공전|h:https://www.inhatc.ac.kr/||
+명지전문대|명지전문대학|h:https://www.mjc.ac.kr/||
+서일대||h:https://www.seoil.ac.kr/||
+서울여자간호대||h:https://www.snjc.ac.kr/||
+삼육보건대||h:https://www.shu.ac.kr/||
+계원예술대|계원예대|h:https://www.kaywon.ac.kr/||
+용인예술과학대||h:https://www.ysc.ac.kr/||
+김포대||h:https://www.kimpo.ac.kr/||
+대경대||h:https://www.tk.ac.kr/||
+대구공업대||h:https://www.ttc.ac.kr/||
+계명문화대||h:https://www.kmcu.ac.kr/||
+영진전문대||h:https://www.yju.ac.kr/||
+연암대||h:https://www.yonam.ac.kr/||
+연암공과대||h:https://www.yc.ac.kr/||
+한국영상대||h:https://www.pro.ac.kr/||
+신성대||h:https://www.shinsung.ac.kr/||
+아주자동차대||h:https://www.motor.ac.kr/||
+충북보건과학대||h:https://www.chsu.ac.kr/||
+충남도립대||h:https://www.cnsu.ac.kr/||
+전주기전대||h:https://www.jk.ac.kr/||
+군장대||h:https://www.kunjang.ac.kr/||
+순천제일대||h:https://www.suncheon.ac.kr/||
+청암대||h:https://www.scjc.ac.kr/||
+강릉영동대||h:https://www.gyc.ac.kr/||
+우송정보대||h:https://www.wsi.ac.kr/||
+가톨릭상지대||h:https://www.csj.ac.kr/||
+대덕대||h:https://www.ddu.ac.kr/||
+강원도립대||h:https://www.gw.ac.kr/||
+경북보건대||h:https://www.gch.ac.kr/||
+군산간호대||h:https://www.kcn.ac.kr/||
+김해대||h:https://www.gimhae.ac.kr/||
+나주대|고구려대|s:||
+농협대||h:https://www.nonghyup.ac.kr/||수시모집이 없는 것으로 알려짐. 모집요강 확인
+성덕대||s:||
+수원여자대||h:https://www.swc.ac.kr/||
+영남외국어대||s:||신입생 모집 여부 확인 필요
+웅지세무대||h:https://www.wat.ac.kr/||
+창원문성대||h:https://www.cmu.ac.kr/||
+청강문화산업대|청강대|h:https://www.ck.ac.kr/||
+충북도립대||h:https://www.cpu.ac.kr/||
+한국골프과학기술대||s:||신입생 모집 여부 확인 필요
+한국관광대||h:https://www.ktc.ac.kr/||
+한국승강기대||h:https://www.klc.ac.kr/||
+한영대||h:https://www.hanyeong.ac.kr/||
+`,SPEC=`
+경찰대학|경찰대|h:https://www.police.ac.kr/||등록포기가 생기면 추가 발표, 개별 통지
+광주과학기술원(GIST)|지스트 gist|h:https://www.gist.ac.kr/||
+울산과학기술원(UNIST)|유니스트 unist|https://admission.unist.ac.kr/||개별 연락
+한국과학기술원(KAIST)|카이스트 kaist|https://admission.kaist.ac.kr/||필요할 때 추가 발표, 별도 공지
+한국에너지공과대|켄텍 kentech|h:https://www.kentech.ac.kr/|24 10:00;26 10:00|이후 홈페이지 또는 전화
+육군사관학교|육사|h:https://www.kma.ac.kr/||
+해군사관학교|해사|h:https://www.navy.ac.kr/||
+공군사관학교|공사|h:https://www.afa.ac.kr/||
+국군간호사관학교|국간사|h:https://www.kafna.ac.kr/||
+대구경북과학기술원(DGIST)|디지스트 dgist|h:https://www.dgist.ac.kr/||
+한국예술종합학교|한예종|h:https://www.karts.ac.kr/||
+한국전통문화대|전통대|h:https://www.knuh.ac.kr/||
+한국농수산대|한농대|h:https://www.af.ac.kr/||
+한국폴리텍대|폴리텍|h:https://www.kopo.ac.kr/||
+`,CYB=`
+한국방송통신대|방통대 방송대|h:https://www.knou.ac.kr/||
+건양사이버대||h:https://www.kycu.ac.kr/||
+경희사이버대||h:https://www.khcu.ac.kr/||
+고려사이버대||h:https://www.cuk.edu/||
+국제사이버대||h:https://www.gjcu.ac.kr/||
+글로벌사이버대||h:https://www.global.ac.kr/||
+대구사이버대||h:https://www.dcu.ac.kr/||
+디지털서울문화예술대||h:https://www.scau.ac.kr/||
+부산디지털대||h:https://www.bdu.ac.kr/||
+사이버한국외대|사이버외대|h:https://www.cufs.ac.kr/||
+서울디지털대||h:https://www.sdu.ac.kr/||
+서울사이버대||h:https://www.iscu.ac.kr/||
+세계사이버대||h:https://www.world.ac.kr/||
+세종사이버대||h:https://home.sjcu.ac.kr/||
+숭실사이버대||h:https://www.kcu.ac/||
+열린사이버대||h:https://www.ocu.ac.kr/||
+영남사이버대||h:https://www.yncu.ac.kr/||
+영진사이버대||h:https://www.ycc.ac.kr/||
+원광디지털대||h:https://www.wdu.ac.kr/||
+태재대||h:https://www.taejae.ac.kr/||
+한국복지사이버대||h:https://www.corea.ac.kr/||
+한양사이버대||h:https://www.hycu.ac.kr/||
+화신사이버대||h:https://www.hscu.ac.kr/||
+`;
+const CH='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',WD={24:'목',25:'금',26:'토',27:'일',28:'월',29:'화',30:'수',31:'목'};
+const cho=s=>[...s].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?CH[Math.floor(n/588)]:c}).join('');
+const at=(d,h,m)=>Date.UTC(2026,11,d,h-9,m);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const round=s=>{
+  const tel=/T$/.test(s);s=s.replace(/ ?T$/,'');
+  if(s==='?'||s==='')return{q:1,tel,days:[]};
+  const m=s.match(/^(\d+)(?:~(\d+))?\s*(.*)$/),d1=+m[1],d2=+(m[2]||m[1]),txt=m[3],f=txt.match(/(\d\d):(\d\d)/),days=[];
+  for(let d=d1;d<=d2;d++)days.push(d);
+  return{tel,days,d1,d2,txt,timed:!!f,at:f?at(d1,+f[1],+f[2]):at(d2,24,0)};
+};
+// 줄임말과 정식 이름을 서로 찾을 수 있게 한다 (서울교대=서울교육대, 경인여자대=경인여대)
+const LONG=[['교대','교육대'],['여대','여자대'],['외대','외국어대'],['공대','공과대'],['예대','예술대']];
+const vary=n=>LONG.flatMap(([s,l])=>n.endsWith(l)?[n.slice(0,-l.length)+s]:n.endsWith(s)?[n.slice(0,-s.length)+l]:[]);
+const parse=(raw,ty)=>raw.trim().split('\n').map(l=>{
+  const [name,al0,u,rs,note='',st='']=l.split('|'),al=[al0,...vary(name)].join(' '),home=u.startsWith('h:'),find=u==='s:';
+  return{ty,name,url:find?'https://search.naver.com/search.naver?query='+encodeURIComponent(name+' 홈페이지'):home?u.slice(2):u,home,note,st,rs:rs?rs.split(';').map(round):[],al:al.split(' ').filter(x=>x&&!/^(원주|경주|충주|안산|성심|제주)$/.test(x)),key:(name+al).toLowerCase().replace(/\s/g,''),c:cho(name)};
+});
+const U=[...parse(FOUR,'4'),...parse(TWO,'2'),...parse(SPEC,'s'),...parse(CYB,'c')].sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+const $=i=>document.getElementById(i),all=(s,e=document)=>[...e.querySelectorAll(s)];
+let fav=new Set(),q='',day=0,tab='all',sort='time',shown=[];
+try{fav=new Set(JSON.parse(localStorage.getItem('chuhap-fav')||'[]'))}catch(e){}
+const B=new Map(U.map(u=>[u.name,u]));fav=new Set([...fav].filter(n=>B.has(n)));
+const save=()=>{try{localStorage.setItem('chuhap-fav',JSON.stringify([...fav]))}catch(e){}};
+const dl=r=>r.d1===r.d2?`12/${r.d1}(${WD[r.d1]})`:`12/${r.d1}~${r.d2}`;
+const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
+// 발표 확인 표시: 열쇠 = 대학 이름 + 차수. 공유된 것(shared)과 내 기기 것(mine)
+let shared={},mine={},owner=false,db=null;
+try{mine=JSON.parse(localStorage.getItem('chuhap-mark')||'{}')||{};owner=localStorage.getItem('chuhap-own')==='1'}catch(e){}
+const mk=(u,j)=>[...u.name].map(c=>c.codePointAt(0).toString(16)).join('')+'-'+j;
+const seen=(u,j)=>shared[mk(u,j)]||mine[mk(u,j)]||0;
+const top=u=>{let m=-1;for(let j=0;j<8;j++)if(seen(u,j))m=j;return m};
+const isDone=(u,j,now)=>{const r=u.rs[j];return!!(seen(u,j)||j<top(u)||r&&!r.q&&r.at<=now)};
+const next=(u,now)=>u.rs.find((r,j)=>!r.q&&!isDone(u,j,now));
+// ‘발표 떴어요’ 단추를 둘 차수 (-1 = 없음)
+const spot=(u,now)=>{if(u.ty==='c')return-1;let l=-1;for(let j=0;j<8;j++)if(isDone(u,j,now))l=j;l++;
+  return l>7?-1:u.rs.length>1&&l>=u.rs.length?-1:l};
+const state=(u,now)=>{const n=next(u,now);let s=spot(u,now)+'|';for(let j=0;j<8;j++)s+=(isDone(u,j,now)?'d':u.rs[j]&&u.rs[j].timed&&u.rs[j].at-now<=36e5?'s':'-')+seen(u,j);return s+(n?n.at:'')};
+const cls=(u,j,now,nx)=>{const r=u.rs[j];return(isDone(u,j,now)?'r done':r&&r.timed&&r.at-now<=36e5?'r soon':'r')+(r&&r===nx?' nx':'')};
+const hm=ms=>{const d=new Date(ms+324e5);return`${d.getUTCDate()}일 ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`};
+const hit=u=>{
+  if(tab==='fav'?!fav.has(u.name):tab==='cls'?!(cur||by.has(u.name)):tab!=='all'&&u.ty!==tab)return false;
+  if(day&&!(u.rs.length?u.rs.some(r=>r.days.includes(day)):u.ty==='2'||u.ty==='4'&&day<30))return false;
+  const k=q.trim().toLowerCase().replace(/\s/g,'').replace(/대학교/g,'대').replace(/대학$/,'대');if(!k)return true;
+  if(/^[ㄱ-ㅎ]+$/.test(k))return u.c.startsWith(k)||(k.length>1&&u.c.includes(k));
+  return u.key.includes(k);
+};
+const pick=()=>tab==='cls'&&cur!=='';
+function row(u,i,now){
+  const P=pick(),F=P?(kid[cur]||[]).includes(u.name):fav.has(u.name),nx=next(u,now),h=esc(u.url),n=esc(u.name),sp=spot(u,now);
+  const lk=t=>`<a href="${h}" target="_blank" rel="noopener" tabindex="-1">${t}</a>`;
+  const who=tab==='cls'&&by.get(u.name)&&sort!=='stu'&&!P?by.get(u.name):null;
+  const tags=who?`<div class="st">${who.length>1?`<b>${who.length}명</b>`:''}${who.map(s=>`<span>${esc(lab(s))}</span>`).join('')}</div>`:'';
+  const btn=j=>j===sp?`<button class="mk" data-n="${n}" data-j="${j}" aria-label="${n} ${j+1}차 발표 떴어요">발표 떴어요</button>`:'';
+  const un=j=>mine[mk(u,j)]||owner&&shared[mk(u,j)]?`<button class="un" data-n="${n}" data-j="${j}" aria-label="${n} ${j+1}차 발표 확인 취소">취소</button>`:'';
+  let c='';
+  if(!u.rs.length){
+    let chips='';for(let j=0;j<8;j++){const s=seen(u,j);if(s)chips+=`<span class="chip">${j+1}차 ${hm(s)} 발표 확인${un(j)}</span>`}
+    c=`<td colspan="8" class="r ${top(u)>=0?'done':''}">${lk(u.ty==='c'?'<i>수시 추가합격과 별도로 모집. 일정은 대학 공지 확인</i>':u.ty==='s'?'<i>발표 일정은 대학 공지 확인</i>':u.ty==='2'?'12/24~31 21:00까지 <i>차수별 시각은 대학 공지 확인</i>':'12/24~29 18:00까지 <i>차수별 시각은 대학 공지 확인</i>')}${chips}${btn(sp)}</td>`;
+  }else for(let j=0;j<8;j++){const r=u.rs[j],s=seen(u,j);
+    const sn=s?`<span class="seen">${r&&!r.q&&s<r.at?'일찍 발표':'발표 확인'} ${hm(s)}</span>${un(j)}`:'';
+    c+=!r?(s||j===sp?`<td class="${cls(u,j,now,nx)}">${s?'':lk(`<i>${j+1}차 공지 확인</i>`)}${sn}${btn(j)}</td>`:'<td></td>'):
+    `<td class="${cls(u,j,now,nx)}">${lk(r.q?`<i>공지 확인${r.tel?'<br>전화':''}</i>`:`<b>${dl(r)}</b>${r.txt||'<i>시각 미정</i>'}${r.tel?' <i>전화</i>':''}`)}${sn}${btn(j)}</td>`}
+  const tag=u.st==='c'?'<span class="tag">변경 반영</span> ':u.st==='w'?'<span class="tag">확인 필요</span> ':u.st==='o'?'<b>입학처 공지 확인</b> ':'';
+  const s='https://search.naver.com/search.naver?query='+encodeURIComponent(u.name.replace(/[()·]/g,' ')+' 입학처 2027 수시 추가합격 발표');
+  return `<tr data-i="${i}" class="${F?'fav':''}"><th scope="row" class="name"><div class="nm">${tab==='cls'&&!P?'':`<button class="star" data-n="${n}" aria-pressed="${F}" aria-label="${n} ${P?esc(lab(cur))+' 지원 대학':'즐겨찾기'}">${star}</button>`}<div><a class="go" href="${h}" target="_blank" rel="noopener">${n}</a><small><span class="ty ${u.ty==='4'?'':'j'}">${TY[u.ty]}</span> · <a href="${s}" target="_blank" rel="noopener">공지 검색</a></small>${tags}</div></div></th>${c}<td class="note">${tag}${esc(u.note)}</td></tr>`;
+}
+const TY={4:'4년제',2:'전문대',s:'특수대',c:'사이버·방통'};
+// 우리 반: kid = {번호: [대학 이름]}, by = 대학별 번호 목록
+let kid={},size=30,cur='',by=new Map(),bad=[];
+const lab=k=>/^\d+$/.test(k)?k+'번':k;
+const ord=(a,b)=>(/^\d+$/.test(a)?+a:1e6)-(/^\d+$/.test(b)?+b:1e6)||a.localeCompare(b,'ko');
+const used=()=>Object.keys(kid).filter(k=>kid[k].length).sort(ord);
+const index=()=>{by=new Map();used().forEach(k=>kid[k].forEach(n=>by.set(n,[...(by.get(n)||[]),k])))};
+const keep=()=>{index();try{localStorage.setItem('chuhap-class2',JSON.stringify({size,kid}));return true}catch(e){return false}};
+const text=()=>used().map(k=>lab(k)+': '+kid[k].join(', ')).join('\n');
+const nz=s=>s.toLowerCase().replace(/[\s()·]/g,'').replace(/대학교/g,'대').replace(/대학$/,'대');
+const find=s=>{const k=nz(s);if(!k)return null;
+  let L=U.filter(u=>nz(u.name)===k);if(L.length)return L[0];
+  L=U.filter(u=>nz(u.name.replace(/\(.*\)/,''))===k);if(L.length)return L.find(u=>/\(서울/.test(u.name))||L[0];
+  L=U.filter(u=>u.al.some(x=>nz(x)===k));if(L.length===1)return L[0];
+  if(L.length>1)return L.find(u=>/\(서울/.test(u.name))||null;
+  L=U.filter(u=>nz(u.name)==='국립'+k);return L.length===1?L[0]:/[가-힣]$/.test(k)&&!k.endsWith('대')?find(k+'대'):null};
+function setClass(txt){
+  kid={};bad=[];
+  txt.split('\n').forEach(l=>{l=l.trim();if(!l)return;
+    const m=l.match(/^([^:\t：]+)[:\t：](.*)$/);if(!m){bad.push(`‘${l}’ 줄에 번호 뒤 쌍점(:)이 없습니다`);return}
+    const n=m[1].trim().replace(/^0*(\d+)\s*번?$/,'$1'),a=kid[n]=Object.hasOwn(kid,n)?kid[n]:[];
+    if(/^\d+$/.test(n)&&+n<=60)size=Math.max(size,+n);
+    m[2].split(/[,，;/\t]/).map(x=>x.trim()).filter(Boolean).forEach(x=>{const u=find(x);
+      if(!u)bad.push(`${lab(n)}: ‘${x}’을(를) 찾지 못했습니다`);else if(!a.includes(u.name))a.push(u.name)})});
+  if(cur&&!kid[cur]&&!(+cur<=size))cur='';index();
+}
+try{
+  const s=JSON.parse(localStorage.getItem('chuhap-class2')||'null');
+  if(s&&s.kid){size=Math.min(60,Math.max(1,+s.size||30));for(const k in s.kid)if(Array.isArray(s.kid[k]))kid[k]=s.kid[k].filter(n=>B.has(n));index()}
+  else{const o=localStorage.getItem('chuhap-class');if(o){setClass(o);keep()}}
+}catch(e){}
+$('ct').value=text();$('size').value=size;
+function drawNums(){
+  const L=[];for(let i=1;i<=size;i++)L.push(String(i));used().forEach(k=>{if(!L.includes(k))L.push(k)});
+  $('nums').innerHTML=`<button data-k="" aria-pressed="${cur===''}">반 전체 <small>${by.size}곳</small></button>`+L.map(k=>{const c=(kid[k]||[]).length;
+    return`<button data-k="${esc(k)}" class="${c?'has':''}" aria-pressed="${cur===k}">${esc(lab(k))}${c?` <small>${c}곳</small>`:''}</button>`}).join('');
+  $('guide').innerHTML=cur?`<b>${esc(lab(cur))}</b>이 지원한 대학의 ☆을 누르세요. 검색창에 이름을 치고 엔터를 눌러도 추가됩니다.`:by.size?`우리 반이 지원한 대학 <b>${by.size}곳</b>입니다. 같은 대학은 한 번만 나오고, 아래에 지원한 번호가 붙습니다.`:'먼저 출석번호를 고른 뒤, 그 학생이 지원한 대학의 ☆을 누르세요.';
+}
+let rowsH=[],put=0;
+const more=()=>{if(put>=rowsH.length)return;$('tb').insertAdjacentHTML('beforeend',rowsH.slice(put,put+=80).join(''))};
+function draw(){
+  const now=Date.now(),own=tab==='fav'||tab==='cls';
+  if(tab!=='cls'&&sort==='stu')sort='time';
+  const P=pick();
+  shown=U.filter(hit);rowsH=[];put=0;
+  const T=u=>{const r=next(u,now);return r?r.at:u.rs.some(r=>r.q)||!u.rs.length?9e15:9.1e15};
+  const head=g=>`<tr class="grp"><th colspan="10"><span>${esc(g)}</span></th></tr>`;
+  if(P){
+    const A=shown.filter(u=>(kid[cur]||[]).includes(u.name)).sort((a,b)=>T(a)-T(b)),Z=shown.filter(u=>!A.includes(u));
+    shown=[...A,...Z];
+    if(A.length)rowsH.push(head(`${lab(cur)} 지원 대학 · ${A.length}곳`));A.forEach((u,i)=>rowsH.push(row(u,i,now)));
+    if(Z.length)rowsH.push(head('전체 대학 · ☆을 눌러 추가'));Z.forEach((u,i)=>rowsH.push(row(u,A.length+i,now)));
+  }else if(own&&sort==='time'){
+    shown.sort((a,b)=>T(a)-T(b));
+    const G=u=>{const r=next(u,now);return r?`다음 발표 ${dl(r)}`:T(u)===9e15?'시각을 대학 공지에서 확인':'알려진 발표가 모두 지남'};
+    const N={};shown.forEach(u=>{const g=G(u);N[g]=(N[g]||0)+1});
+    let last='';shown.forEach((u,i)=>{const g=G(u);if(g!==last){rowsH.push(head(`${g} · ${N[g]}곳`));last=g}rowsH.push(row(u,i,now))});
+  }else if(tab==='cls'&&sort==='stu'){
+    const all0=shown;shown=[];
+    used().forEach(k=>{const L=all0.filter(u=>by.get(u.name).includes(k)).sort((a,b)=>T(a)-T(b));if(!L.length)return;
+      rowsH.push(head(`${lab(k)} · ${L.length}곳`));L.forEach(u=>{rowsH.push(row(u,shown.length,now));shown.push(u)})});
+  }else rowsH=shown.map((u,i)=>row(u,i,now));
+  $('tb').innerHTML='';
+  if(rowsH.length)more();else $('tb').innerHTML=`<tr><td colspan="10" class="none">${tab==='fav'&&!fav.size?'아직 즐겨찾기가 없습니다. 대학 이름 옆 ☆을 눌러 추가하세요.':tab==='cls'&&!by.size?'출석번호를 고르고 대학의 ☆을 누르면 여기에 모입니다.':'조건에 맞는 대학이 없습니다.'}<br><br><button id="reset">전체 대학 보기</button></td></tr>`;
+  $('cls').hidden=tab!=='cls';if(tab==='cls')drawNums();
+  document.querySelector('[data-s=stu]').hidden=tab!=='cls';
+  $('tc').textContent=used().length?`우리 반 ${used().length}명`:'우리 반';
+  $('info').textContent=`${new Set(shown).size}개 대학`;
+  $('tf').textContent=`★ 즐겨찾기 ${fav.size}`;
+  $('sort').hidden=!own||P;
+  all('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));
+  all('#days button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===day));
+  all('#sort button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sort));
+  sig=nextSig(now);st=shown.map(u=>state(u,now));
+}
+let sig='',st=[];
+const nextSig=now=>shown.map(u=>u.rs.indexOf(next(u,now))).join();
+// 시각이 되면 칸 색만 바꾼다. 즐겨찾기 순서가 달라질 때만 다시 그린다.
+function tick(){
+  const now=Date.now();
+  if((tab==='fav'||tab==='cls'&&!cur)&&sort==='time'&&nextSig(now)!==sig&&$('box').scrollTop<5&&!$('tb').contains(document.activeElement))return draw();
+  all('#tb tr[data-i]').forEach(tr=>{const i=+tr.dataset.i,s=state(shown[i],now);if(s!==st[i]){st[i]=s;tr.outerHTML=row(shown[i],i,now)}});
+}
+// 그 자리를 지키며 다시 그린다
+const redo=()=>{const y=$('box').scrollTop,p=put;draw();while(put<p&&put<rowsH.length)more();$('box').scrollTop=y};
+let tt=0;const say=m=>{$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>{$('toast').textContent=''},4500)};
+const saveMine=()=>{try{localStorage.setItem('chuhap-mark',JSON.stringify(mine));localStorage.setItem('chuhap-own',owner?'1':'')}catch(e){}};
+// 모두가 함께 쓰는 표시: Firebase Realtime Database에 {열쇠: 누른 시각}만 저장한다
+const DB="https://chuhap-74166-default-rtdb.asia-southeast1.firebasedatabase.app";
+const KEYS=new Set(U.flatMap(u=>[0,1,2,3,4,5,6,7].map(j=>mk(u,j))));
+let busy=0;owner=true;mine={};
+async function pull(){
+  if(busy)return;
+  try{const r=await fetch(DB+'/marks.json',{cache:'no-store'});if(!r.ok||busy)return;const v=await r.json()||{},m={};
+    for(const k in v)if(KEYS.has(k)&&Number.isFinite(v[k])&&v[k]<=Date.now()+6e5)m[k]=v[k];shared=m;tick()}catch(e){}
+}
+let ask='',at0=0;
+async function mark(u,j,on){
+  const k=mk(u,j),id=k+on;
+  if(ask!==id||Date.now()-at0>6000){ask=id;at0=Date.now();return say(on?`${u.name} ${j+1}차 발표를 확인했나요? 한 번 더 누르면 모두에게 표시됩니다.`:`${u.name} ${j+1}차 표시를 모두의 화면에서 취소합니다. 한 번 더 누르세요.`)}
+  ask='';busy++;
+  try{const r=await fetch(`${DB}/marks/${k}.json`,on?{method:'PUT',body:'{".sv":"timestamp"}'}:{method:'DELETE'});
+    if(r.ok){if(on)shared[k]=await r.json();else delete shared[k];tick();say(on?`${u.name} ${j+1}차 발표를 모두에게 알렸습니다.`:'모두의 화면에서 취소했습니다.')}
+    else say(on?'이미 다른 사람이 표시했거나 저장할 수 없습니다.':'취소하지 못했습니다.')
+  }catch(e){say('인터넷 연결을 확인하고 다시 눌러 주세요.')}
+  busy--;pull();
+}
+const toggle=n=>{const a=kid[cur]=kid[cur]||[],i=a.indexOf(n);i<0?a.push(n):a.splice(i,1);
+  if(!keep())say('이 브라우저에서는 저장이 막혀 있어 창을 닫으면 사라집니다.');else say(`${lab(cur)} ${n} ${i<0?'추가':'빼기'}`);$('ct').value=text()};
+const go=()=>{draw();$('box').scrollTop=0};
+$('days').innerHTML=[0,24,25,26,27,28,29,30,31].map(d=>`<button data-d="${d}">${d?`${d}일(${WD[d]})`:'모든 날짜'}</button>`).join('');
+$('days').onclick=e=>{const b=e.target.closest('button');if(b){day=+b.dataset.d;go()}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;go()}};
+$('sort').onclick=e=>{const b=e.target.closest('button');if(b){sort=b.dataset.s;go()}};
+$('box').onscroll=()=>{const b=$('box');if(b.scrollTop+b.clientHeight>b.scrollHeight-900)more()};
+$('nums').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;q=$('q').value='';day=0;go();
+  const x=all('#nums button').find(x=>x.dataset.k===cur);if(x)x.focus({preventScroll:true})};
+$('size').onchange=e=>{size=Math.min(60,Math.max(1,Math.round(+e.target.value)||30));e.target.value=size;if(/^\d+$/.test(cur)&&+cur>size&&!(kid[cur]||[]).length)cur='';keep();draw()};
+$('cs').onclick=()=>{setClass($('ct').value);const ok=keep();$('size').value=size;cur='';
+  $('cm').textContent=(ok?`${used().length}명, 대학 ${by.size}곳을 저장했습니다.`:'이 브라우저에서는 저장이 막혀 있어 창을 닫으면 사라집니다.')+(bad.length?'\n'+bad.join('\n'):'');
+  day=0;q=$('q').value='';go()};
+let sure=0;$('cx').onclick=e=>{const b=e.currentTarget;if(!sure){sure=1;b.textContent='한 번 더 누르면 지워집니다';setTimeout(()=>{sure=0;b.textContent='모두 지우기'},4000);return}
+  sure=0;b.textContent='모두 지우기';$('ct').value='';setClass('');cur='';keep();$('cm').textContent='모두 지웠습니다.';go()};
+$('q').oninput=e=>{q=e.target.value;go()};
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&pick()&&q.trim()){const u=find(q)||(shown.length===1?shown[0]:null);
+  if(!u)return say('대학 이름을 조금 더 정확히 써 주세요.');if((kid[cur]||[]).includes(u.name))say(`${lab(cur)}에 이미 있는 대학입니다.`);else toggle(u.name);q=e.target.value='';go()}
+  else if(e.key==='Enter'&&!e.isComposing){const a=document.querySelector('#tb a.go');if(a)a.focus()}};
+$('tb').onclick=e=>{
+  if(e.target.id==='reset'){tab='all';day=0;q=$('q').value='';return go()}
+  const m=e.target.closest('.mk,.un');if(m)return void mark(B.get(m.dataset.n),+m.dataset.j,m.className==='mk');
+  const b=e.target.closest('.star');if(!b)return;
+  if(pick()){const n=b.dataset.n;toggle(n);redo();const x=all('.star').find(s=>s.dataset.n===n);if(x)x.focus({preventScroll:true});return}
+  const n=b.dataset.n,on=!fav.has(n);on?fav.add(n):fav.delete(n);save();
+  if(tab==='fav')return draw();
+  b.setAttribute('aria-pressed',on);b.closest('tr').classList.toggle('fav',on);$('tf').textContent=`★ 즐겨찾기 ${fav.size}`;
+};
+const hot=window.claude&&window.claude.hot;
+const start=d=>{if(d&&d.q!=null){q=d.q;day=d.day||0;tab=d.tab||'all';sort=d.sort||'time';cur=d.cur||'';if(d.draft!=null&&d.draft!==text()){$('ct').value=d.draft;$('cl').open=true}$('q').value=q}draw()};
+if(hot&&hot.snapshot)hot.snapshot(()=>({q,day,tab,sort,cur,draft:$('ct').value}));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+setInterval(tick,5000);pull();setInterval(()=>{if(!document.hidden)pull()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+
+}
+</script>
+</body></html>

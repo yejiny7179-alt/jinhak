@@ -63,6 +63,7 @@ tr.fav .name{background:#fffbe8}
 .r b{display:block;font-weight:500}.r i{font-style:normal;font-size:13px;color:var(--sub)}
 .r.done{background:var(--done)}.r.soon{background:var(--soon)}.r.done i,.r.soon i{color:var(--ink)}
 .r.nx b{font-weight:700}
+.dt{display:flex;flex-wrap:wrap;gap:8px}.dt .r{border:1px solid var(--line);border-radius:10px;padding:7px 12px;min-width:118px}.dt .r.done{border-color:var(--done)}.dt .r.soon{border-color:var(--soon)}.dt strong{display:block;font-size:18px;line-height:1.25;color:var(--deep)}
 .note{min-width:210px;color:var(--sub);font-size:13px}.tag{color:#b3261e;font-weight:700}
 .grp th{background:var(--pale);font-size:15px;font-weight:700;color:var(--deep);padding-block:7px}.grp span{position:sticky;left:10px}
 .none{padding:28px 12px;text-align:center}.none button{height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--deep);color:#fff;cursor:pointer}
@@ -108,7 +109,7 @@ footer{background:var(--pale);margin-top:24px;padding-block:18px 40px;font-size:
 <p id="cm" role="status"></p>
 <p>입력한 내용은 이 브라우저에만 저장되고, 링크를 공유해도 다른 사람에게 보이지 않습니다. 다른 기기에서는 위 내용을 복사해 붙여넣으면 됩니다.</p></details></section>
 <div class="meta"><span id="info" aria-live="polite"></span><div class="sort" id="sort" role="group" aria-label="정렬" hidden><button data-s="time">발표 빠른 순</button><button data-s="name">가나다순</button><button data-s="stu">번호별</button></div></div>
-<div class="scroll" id="box" tabindex="0" aria-label="대학별 추가합격 발표 일정"><table><thead><tr><th class="name">대학</th><th>1차</th><th>2차</th><th>3차</th><th>4차</th><th>5차</th><th>6차</th><th>7차</th><th>8차</th><th>비고</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="scroll" id="box" tabindex="0" aria-label="대학별 추가합격 발표 일정"><table id="tbl"><thead><tr id="hd"><th class="name">대학</th><th>1차</th><th>2차</th><th>3차</th><th>4차</th><th>5차</th><th>6차</th><th>7차</th><th>8차</th><th>비고</th></tr></thead><tbody id="tb"></tbody></table></div>
 </main>
 <div id="toast" role="status"></div>
 <footer><div class="in">
@@ -531,12 +532,16 @@ function row(u,i,now){
   const lk=t=>`<a href="${h}" target="_blank" rel="noopener" tabindex="-1">${t}</a>`;
   const who=tab==='cls'&&by.get(u.name)&&sort!=='stu'&&!P?by.get(u.name):null;
   const tags=who?`<div class="st">${who.length>1?`<b>${who.length}명</b>`:''}${who.map(s=>`<span>${esc(lab(s))}</span>`).join('')}</div>`:'';
-  const btn=j=>j===sp?`<button class="mk" data-n="${n}" data-j="${j}" aria-label="${n} ${j+1}차 발표 떴어요">발표 떴어요</button>`:'';
+  const btn=j=>j>=0&&j===sp?`<button class="mk" data-n="${n}" data-j="${j}" aria-label="${n} ${j+1}차 발표 떴어요">발표 떴어요</button>`:'';
   const un=j=>mine[mk(u,j)]||owner&&shared[mk(u,j)]?`<button class="un" data-n="${n}" data-j="${j}" aria-label="${n} ${j+1}차 발표 확인 취소">취소</button>`:'';
   let c='';
-  if(!u.rs.length){
+  const D=day&&u.rs.length;
+  if(D){
+    c=`<td><div class="dt">${u.rs.map((r,j)=>{if(!r.days.includes(day))return'';const s=seen(u,j);
+      return`<div class="${cls(u,j,now,nx)}">${lk(`<strong>${j+1}차</strong>${r.d1===r.d2?'':dl(r)+' '}${r.txt||'<i>시각 미정</i>'}${r.tel?' <i>전화</i>':''}`)}${s?`<span class="seen">${s<r.at?'일찍 발표':'발표 확인'} ${hm(s)}</span>${un(j)}`:''}${btn(j)}</div>`}).join('')}</div></td>`;
+  }else if(!u.rs.length){
     let chips='';for(let j=0;j<8;j++){const s=seen(u,j);if(s)chips+=`<span class="chip">${j+1}차 ${hm(s)} 발표 확인${un(j)}</span>`}
-    c=`<td colspan="8" class="r ${top(u)>=0?'done':''}">${lk(u.ty==='c'?'<i>수시 추가합격과 별도로 모집. 일정은 대학 공지 확인</i>':u.ty==='s'?'<i>발표 일정은 대학 공지 확인</i>':u.ty==='2'?'12/24~31 21:00까지 <i>차수별 시각은 대학 공지 확인</i>':'12/24~29 18:00까지 <i>차수별 시각은 대학 공지 확인</i>')}${chips}${btn(sp)}</td>`;
+    c=`<td colspan="${day?1:8}" class="r ${top(u)>=0?'done':''}">${lk(u.ty==='c'?'<i>수시 추가합격과 별도로 모집. 일정은 대학 공지 확인</i>':u.ty==='s'?'<i>발표 일정은 대학 공지 확인</i>':u.ty==='2'?'12/24~31 21:00까지 <i>차수별 시각은 대학 공지 확인</i>':'12/24~29 18:00까지 <i>차수별 시각은 대학 공지 확인</i>')}${chips}${btn(sp)}</td>`;
   }else for(let j=0;j<8;j++){const r=u.rs[j],s=seen(u,j);
     const sn=s?`<span class="seen">${r&&!r.q&&s<r.at?'일찍 발표':'발표 확인'} ${hm(s)}</span>${un(j)}`:'';
     c+=!r?(s||j===sp?`<td class="${cls(u,j,now,nx)}">${s?'':lk(`<i>${j+1}차 공지 확인</i>`)}${sn}${btn(j)}</td>`:'<td></td>'):
@@ -591,12 +596,20 @@ function draw(){
   const P=pick();
   shown=U.filter(hit);rowsH=[];put=0;
   const T=u=>{const r=next(u,now);return r?r.at:u.rs.some(r=>r.q)||!u.rs.length?9e15:9.1e15};
-  const head=g=>`<tr class="grp"><th colspan="10"><span>${esc(g)}</span></th></tr>`;
+  const head=g=>`<tr class="grp"><th colspan="${day?3:10}"><span>${esc(g)}</span></th></tr>`;
   if(P){
     const A=shown.filter(u=>(kid[cur]||[]).includes(u.name)).sort((a,b)=>T(a)-T(b)),Z=shown.filter(u=>!A.includes(u));
     shown=[...A,...Z];
     if(A.length)rowsH.push(head(`${lab(cur)} 지원 대학 · ${A.length}곳`));A.forEach((u,i)=>rowsH.push(row(u,i,now)));
     if(Z.length)rowsH.push(head('전체 대학 · ☆을 눌러 추가'));Z.forEach((u,i)=>rowsH.push(row(u,A.length+i,now)));
+  }else if(day&&!(tab==='cls'&&sort==='stu')){
+    // 날짜를 고르면 그날 발표가 이른 순 (가나다순을 골랐으면 그대로)
+    const K=u=>{const r=u.rs.find(r=>r.days.includes(day));return r?r.d1<day&&!r.timed?at(day,24,0):r.at:9e15};
+    const A=shown.filter(u=>u.rs.length),Z=shown.filter(u=>!u.rs.length);
+    if(!own||sort==='time')A.sort((a,b)=>K(a)-K(b));
+    shown=[...A,...Z];
+    if(A.length)rowsH.push(head(`${day}일(${WD[day]}) 발표 · ${A.length}곳`));A.forEach((u,i)=>rowsH.push(row(u,i,now)));
+    if(Z.length)rowsH.push(head(`차수별 날짜를 대학 공지에서 확인 · ${Z.length}곳`));Z.forEach((u,i)=>rowsH.push(row(u,A.length+i,now)));
   }else if(own&&sort==='time'){
     shown.sort((a,b)=>T(a)-T(b));
     const G=u=>{const r=next(u,now);return r?`다음 발표 ${dl(r)}`:T(u)===9e15?'시각을 대학 공지에서 확인':'알려진 발표가 모두 지남'};
@@ -608,7 +621,8 @@ function draw(){
       rowsH.push(head(`${lab(k)} · ${L.length}곳`));L.forEach(u=>{rowsH.push(row(u,shown.length,now));shown.push(u)})});
   }else rowsH=shown.map((u,i)=>row(u,i,now));
   $('tb').innerHTML='';
-  if(rowsH.length)more();else $('tb').innerHTML=`<tr><td colspan="10" class="none">${tab==='fav'&&!fav.size?'아직 즐겨찾기가 없습니다. 대학 이름 옆 ☆을 눌러 추가하세요.':tab==='cls'&&!by.size?'출석번호를 고르고 대학의 ☆을 누르면 여기에 모입니다.':'조건에 맞는 대학이 없습니다.'}<br><br><button id="reset">전체 대학 보기</button></td></tr>`;
+  $('hd').innerHTML='<th class="name">대학</th>'+(day?`<th>${day}일(${WD[day]})에 발표하는 차수</th>`:[1,2,3,4,5,6,7,8].map(n=>`<th>${n}차</th>`).join(''))+'<th>비고</th>';
+  if(rowsH.length)more();else $('tb').innerHTML=`<tr><td colspan="${day?3:10}" class="none">${tab==='fav'&&!fav.size?'아직 즐겨찾기가 없습니다. 대학 이름 옆 ☆을 눌러 추가하세요.':tab==='cls'&&!by.size?'출석번호를 고르고 대학의 ☆을 누르면 여기에 모입니다.':'조건에 맞는 대학이 없습니다.'}<br><br><button id="reset">전체 대학 보기</button></td></tr>`;
   $('cls').hidden=tab!=='cls';if(tab==='cls')drawNums();
   document.querySelector('[data-s=stu]').hidden=tab!=='cls';
   $('tc').textContent=used().length?`우리 반 ${used().length}명`:'우리 반';
@@ -625,7 +639,7 @@ const nextSig=now=>shown.map(u=>u.rs.indexOf(next(u,now))).join();
 // 시각이 되면 칸 색만 바꾼다. 즐겨찾기 순서가 달라질 때만 다시 그린다.
 function tick(){
   const now=Date.now();
-  if((tab==='fav'||tab==='cls'&&!cur)&&sort==='time'&&nextSig(now)!==sig&&$('box').scrollTop<5&&!$('tb').contains(document.activeElement))return draw();
+  if((tab==='fav'||tab==='cls'&&!cur)&&sort==='time'&&!day&&nextSig(now)!==sig&&$('box').scrollTop<5&&!$('tb').contains(document.activeElement))return draw();
   all('#tb tr[data-i]').forEach(tr=>{const i=+tr.dataset.i,s=state(shown[i],now);if(s!==st[i]){st[i]=s;tr.outerHTML=row(shown[i],i,now)}});
 }
 // 그 자리를 지키며 다시 그린다
